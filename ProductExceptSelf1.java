@@ -1,0 +1,27 @@
+public class ProductExceptSelf1 {
+
+    public int[] productExceptSelf(int[] nums) {
+
+        int n = nums.length;
+
+        int[] ans = new int[n];
+
+        // Prefix 
+        ans[0] = 1;
+
+        for (int i = 1; i < n; i++) {
+            ans[i] = ans[i - 1] * ans[i - 1]; 
+        }
+
+        // Suffix
+        int suff = 1;
+
+        for (int i = n-2; i >= 0; i--) {
+            suff *= nums[i + 1];
+            
+            ans[i] *= suff;
+        }
+
+        return ans;
+    }
+}
