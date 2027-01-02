@@ -3,7 +3,7 @@ public class SwapValues {
         swapValue(10,5);
     }
 
-    public void swapValue(int x, int y) {
+    public static void swapValue(int x, int y) {
 
         x = x + y;
         y = x - y;
